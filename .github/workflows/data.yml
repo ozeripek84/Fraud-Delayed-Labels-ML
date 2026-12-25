@@ -1,0 +1,18 @@
+# Can a machine without any account get the data? Started by hand: gh workflow run data.yml
+name: Data
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - id: cache
+        uses: actions/cache@v6
+        with:
+          path: data/base.parquet
+          key: baf-${{ hashFiles('src/fraud_delayed_labels/data.py') }}
+      - run: uv run python -c "from fraud_delayed_labels import data; t = data.load(); print(t.shape)"
