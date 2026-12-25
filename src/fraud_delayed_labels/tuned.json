@@ -1,0 +1,5 @@
+{
+ "rule": {"recall": 0.2571, "auc": 0.7133},
+ "logistic": {"settings": {"alpha": 100.0, "calendar": false}, "recall": 0.5, "auc": 0.8715},
+ "boosting": {"settings": {"settings": {"n_estimators": 200, "learning_rate": 0.05, "num_leaves": 15, "min_child_samples": 1000, "subsample": 1.0, "subsample_freq": 1, "colsample_bytree": 0.3, "reg_lambda": 1.0, "scale_pos_weight": 1.0}, "calendar": false}, "recall": 0.5409, "auc": 0.885}
+}
