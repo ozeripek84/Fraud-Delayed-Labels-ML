@@ -131,3 +131,41 @@ def correct(p: np.ndarray, share_then: float, share_now: float) -> np.ndarray:
     yes = p * share_now / share_then
     no = (1 - p) * (1 - share_now) / (1 - share_then)
     return yes / (yes + no)
+
+
+def sample(y, size: int, seed: int = 0) -> np.ndarray:
+    """Rows for a model that cannot read all of the past: the newest frauds and as many honest
+    applications as fit, at most a third fraud. The rows are in order of month."""
+    y, r = np.asarray(y, dtype=bool), np.random.default_rng(seed)
+    fraud = np.flatnonzero(y)[-(size // 3) :]
+    honest = np.flatnonzero(~y)
+    honest = r.choice(honest, size=min(size - len(fraud), len(honest)), replace=False)
+    return np.sort(np.r_[fraud, honest])
+
+
+class Foundation:
+    """TabICLv2 reads a sample of the labelled past as an example and answers; nothing is trained.
+    Its probabilities are moved back from the share of fraud in the sample to that of the past."""
+
+    def __init__(self, size: int, members: int = 4, threads: int = THREADS) -> None:
+        self.size, self.members, self.threads = size, members, threads
+
+    def fit(self, x, y, recent=None, seed: int = 0) -> "Foundation":
+        from tabicl import TabICLClassifier
+
+        rows = sample(y, self.size, seed)
+        self.then, self.now = float(np.mean(y[rows])), float(np.mean(y))
+        self.model = TabICLClassifier(
+            n_estimators=self.members,
+            kv_cache=True,
+            device="cpu",
+            n_jobs=self.threads,
+            random_state=seed,
+        ).fit(x.iloc[rows], y[rows])
+        return self
+
+    def score(self, x, chunk: int = 5000) -> np.ndarray:
+        parts = [
+            self.model.predict_proba(x.iloc[i : i + chunk])[:, 1] for i in range(0, len(x), chunk)
+        ]
+        return correct(np.concatenate(parts).astype(float), self.then, self.now)

@@ -7,7 +7,7 @@ license = "MIT"
 dependencies = ["fastapi", "lightgbm", "numpy", "pandas", "pyarrow", "scikit-learn", "scipy", "uvicorn"]
 
 [project.optional-dependencies]
-foundation = ["tabicl"]
+foundation = ["tabicl", "torch"]
 
 [project.scripts]
 fraud = "fraud_delayed_labels.cli:main"
@@ -27,3 +27,11 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "C4"]
+
+[[tool.uv.index]] # the processor is enough, and it is a tenth of the download
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
