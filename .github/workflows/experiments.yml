@@ -1,0 +1,57 @@
+# The experiments, on GitHub's own machines. Started by hand:
+#   gh workflow run experiments.yml -f script="evals/tune.py"
+# With shares, every job does its part (--share 2/8) and leaves a file; evals/measure.py puts them together.
+name: Experiments
+on:
+  workflow_dispatch:
+    inputs:
+      script: {description: "Script and options, such as evals/tune.py", required: true}
+      shares: {description: Into how many jobs it is split, default: "1"}
+      extra: {description: "More packages: foundation", default: ""}
+permissions:
+  contents: read
+env:
+  THREADS: 4
+  MACHINE: GitHub Actions, ubuntu-24.04, 4 cores, 16 GB
+jobs:
+  shares:
+    runs-on: ubuntu-24.04
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - id: list
+        env:
+          SHARES: ${{ inputs.shares }}
+        run: echo "list=$(seq -s, 1 "$SHARES" | sed 's/.*/[&]/')" >> "$GITHUB_OUTPUT"
+  run:
+    needs: shares
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        share: ${{ fromJSON(needs.shares.outputs.list) }}
+    env:
+      SCRIPT: ${{ inputs.script }}
+      SHARES: ${{ inputs.shares }}
+      EXTRA: ${{ inputs.extra }}
+      SHARE: ${{ matrix.share }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache@v6
+        with:
+          path: data/base.parquet
+          key: baf-${{ hashFiles('src/fraud_delayed_labels/data.py') }}
+      - run: uv sync --locked ${EXTRA:+--extra "$EXTRA"}
+      - run: uv run --no-sync python $SCRIPT $(if [ "$SHARES" -gt 1 ]; then echo "--share $SHARE/$SHARES"; fi)
+        timeout-minutes: 330
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: result-${{ matrix.share }}
+          path: |
+            evals/results/
+            src/fraud_delayed_labels/tuned.json
+          retention-days: 3

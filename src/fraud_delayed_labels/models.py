@@ -5,6 +5,7 @@ labels have not arrived yet.
 """
 
 import json
+import os
 from pathlib import Path
 
 import lightgbm as lgb
@@ -19,6 +20,7 @@ from sklearn.preprocessing import OneHotEncoder, QuantileTransformer
 from .data import CATEGORIES
 
 TUNED = Path(__file__).with_name("tuned.json")  # written by evals/tune.py from months 0 to 2
+THREADS = int(os.getenv("THREADS", "2"))
 CALENDAR = ["velocity_6h", "velocity_24h", "velocity_4w"]  # how busy the bank was, nearly a date
 
 
@@ -71,7 +73,7 @@ class Logistic:
 class Boosting:
     """LightGBM. `recent`: weigh the past so that it looks like the newest, unlabelled months."""
 
-    def __init__(self, settings: dict, calendar: bool = True, weigh: bool = False, threads=2):
+    def __init__(self, settings: dict, calendar: bool = True, weigh: bool = False, threads=THREADS):
         self.settings, self.calendar, self.weigh = settings, calendar, weigh
         self.threads = threads
 
@@ -89,7 +91,9 @@ class Boosting:
         return self.model.predict_proba(self._columns(x))[:, 1]
 
 
-def likeness(x: pd.DataFrame, recent: pd.DataFrame, seed: int = 0, threads: int = 2) -> np.ndarray:
+def likeness(
+    x: pd.DataFrame, recent: pd.DataFrame, seed: int = 0, threads: int = THREADS
+) -> np.ndarray:
     """Weights for covariate shift: how much more often an application like this one occurs among
     the recent ones. From a classifier that tells old from recent; the calendar columns would make
     that trivial, so it does not see them. Cut at a tenth and at ten times."""
