@@ -20,7 +20,9 @@ CACHE = data.ROOT / "cache"
 MONTHS = range(replay.FIRST, replay.LAST + 1)
 DELAYS = (0, 1, 2)
 SEEDS = range(5)
-READS = 30_000  # rows that TabICLv2 reads, from evals/pilot.py
+# Rows that TabICLv2 reads. Chosen with evals/pilot.py on months 0 to 2: 30,000 found no more
+# fraud and needed six times the time and nearly all the memory.
+READS = 10_000
 HONEST = 10_000  # honest applications a month that TabICLv2 scores, with every fraud
 
 

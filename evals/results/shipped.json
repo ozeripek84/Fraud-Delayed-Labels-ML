@@ -1,0 +1,33 @@
+{
+ "month": 7,
+ "full": {
+  "recall in budget": 0.5952,
+  "recall at 5%": 0.5763,
+  "auc": 0.8972,
+  "ece": 0.00579,
+  "train, seconds": 37.1,
+  "seconds for 1,000": 0.0044,
+  "size, MB": 0.37,
+  "peak memory with the data, GB": 0.8
+ },
+ "browser": {
+  "recall in budget": 0.5476,
+  "recall at 5%": 0.528,
+  "auc": 0.8826,
+  "ece": 0.00503,
+  "size, MB": 0.06
+ },
+ "monitor": {
+  "month": 7,
+  "applications": 96843,
+  "stopped": 4254,
+  "stopped, share": 0.0439,
+  "score psi": 0.0295,
+  "score alarm": false,
+  "inputs that moved": {
+   "zip_count_4w": 0.2827
+  },
+  "labels arrived for month": 6,
+  "recall in budget": 0.5241
+ }
+}

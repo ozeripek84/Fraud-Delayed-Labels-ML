@@ -11,7 +11,7 @@ import numpy as np
 
 from fraud_delayed_labels import data, metrics, models
 
-SIZES = (3_000, 10_000, 30_000, 60_000)
+SIZES = (3_000, 10_000, 30_000)  # with 60,000 the machine with 16 GB broke off
 HONEST = 10_000  # honest applications of month 2 that are scored, with every fraud
 
 
