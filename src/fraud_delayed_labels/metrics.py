@@ -44,22 +44,36 @@ def ece(y, p, bins: int = 10) -> float:
     return float(sum(b["n"] * abs(b["said"] - b["seen"]) for b in curve(y, p, bins)) / len(y))
 
 
-def psi(reference, now, bins: int = 10) -> float:
-    """Population stability index: how far a distribution has moved. Missing values are a group of
-    their own. Under 0.1 is usually read as calm, over 0.25 as a large shift."""
-    if getattr(reference, "dtype", None) is not None and reference.dtype.name == "category":
-        a, b = (x.value_counts(sort=False).to_numpy(dtype=float) for x in (reference, now))
-    else:
-        reference, now = (np.asarray(x, dtype=float) for x in (reference, now))
-        seen = reference[~np.isnan(reference)]
-        cuts = np.unique(np.quantile(seen, np.linspace(0, 1, bins + 1)[1:-1])) if len(seen) else []
-        a, b = (
-            np.append(
-                np.bincount(np.searchsorted(cuts, x[~np.isnan(x)], side="left"),
-                            minlength=len(cuts) + 1),
-                np.isnan(x).sum(),
-            ).astype(float)
-            for x in (reference, now)
-        )  # fmt: skip
-    a, b = (np.maximum(x / x.sum(), 1e-4) for x in (a, b))
+def groups(reference, bins: int = 10) -> list[float] | None:
+    """Where to cut a number into groups of about equal size; None for a category, which has its
+    own groups."""
+    if reference.dtype.name == "category":
+        return None
+    seen = np.asarray(reference, dtype=float)
+    seen = seen[~np.isnan(seen)]
+    if not len(seen):
+        return []
+    return np.unique(np.quantile(seen, np.linspace(0, 1, bins + 1)[1:-1])).tolist()
+
+
+def counts(x, cuts: list[float] | None) -> np.ndarray:
+    """How many values fall into each group. Missing values are a group of their own."""
+    if cuts is None:
+        return x.value_counts(sort=False).to_numpy(dtype=float)
+    x = np.asarray(x, dtype=float)
+    empty = np.isnan(x)
+    inside = np.bincount(np.searchsorted(cuts, x[~empty], side="left"), minlength=len(cuts) + 1)
+    return np.append(inside, empty.sum()).astype(float)
+
+
+def moved(before: np.ndarray, now: np.ndarray) -> float:
+    """PSI of two rows of counts."""
+    a, b = (np.maximum(np.asarray(x) / np.sum(x), 1e-4) for x in (before, now))
     return float(((b - a) * np.log(b / a)).sum())
+
+
+def psi(reference, now, bins: int = 10) -> float:
+    """Population stability index: how far a distribution has moved. Under 0.1 is usually read as
+    calm, over 0.25 as a large shift."""
+    cuts = groups(reference, bins)
+    return moved(counts(reference, cuts), counts(now, cuts))

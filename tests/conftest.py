@@ -46,7 +46,8 @@ def invent(rows: int = 4000, seed: int = 0, share: float = 0.1) -> pd.DataFrame:
     for column, values in data.CATEGORIES.items():
         table[column] = r.choice(values, rows)
     fraud = r.random(rows) < share
-    table["credit_risk_score"] += 60 * fraud
+    table["credit_risk_score"] += 35 * fraud  # AUC 0.79: under the limit of the leak check
+    table["name_email_similarity"] -= 35 * fraud
     table["customer_age"] = 10 * r.integers(1, 9, rows)
     table["proposed_credit_limit"] = r.choice([200, 500, 1500], rows)
     table.loc[r.random(rows) < 0.3, "bank_months_count"] = -1
