@@ -9,6 +9,8 @@ import json
 import re
 import sys
 
+import charts
+
 from fraud_delayed_labels.data import ROOT
 
 RESULTS = ROOT / "evals" / "results"
@@ -28,7 +30,7 @@ def pct(v: float) -> str:
 def points(d: dict) -> str:
     """A difference in recall, in points, with its interval."""
     a, b, c = (100 * d[k] for k in ("difference", "low", "high"))
-    text = f"{a:+.1f} ({b:+.1f} to {c:+.1f})"
+    text = f"{a:+.2f} ({b:+.2f} to {c:+.2f})"
     return text if shown(d) else text + ", not shown"
 
 
@@ -41,6 +43,8 @@ def thousands(v: float) -> str:
 
 
 def gain(d: dict) -> str:
+    if d["low"] == d["high"] == 0:
+        return "the same"
     a, b, c = (d[k] / 1000 for k in ("difference", "low", "high"))
     text = f"{a:+,.0f}k ({b:+,.0f}k to {c:+,.0f}k)"
     return text if shown(d) else text + ", not shown"
@@ -124,17 +128,24 @@ def timeline(m: dict) -> str:
         s, i, d = (a[f"{k}, known at the start"] for k in ("score psi", "input psi", "drop"))
         rows.append(
             [a["month"], pct(a["recall in budget"]),
+             pct(m["policies"]["1"]["every month"]["by month"][len(rows)]),
              "just trained" if s is None else f"{s:.3f}" + (" **rings**" if s > 0.1 else ""),
              "just trained" if i is None else f"{i:.2f}",
              "not yet" if d is None else f"{100 * d:+.1f}" + (" **rings**" if d >= 0.03 else ""),
              f"{a['alarms with a fixed cut']:,}", pct(a["share of fraud"])]
         )  # fmt: skip
     return table(
-        ["Month", "Recall of the month", "PSI of the scores, at its start",
-         "Highest PSI of an input", "Drop that is known, points",
+        ["Month", "Recall, never trained again", "Recall, trained every month",
+         "PSI of the scores, at its start",
+         "Highest PSI of an input", "Known drop of the result, points (minus: it rose)",
          "Alarms with a cut that never moves",
          "Fraud"], rows,
     )  # fmt: skip
+
+
+def lever_table(m: dict) -> str:
+    rows = sorted(m["levers"].items(), key=lambda i: -i[1]["difference"])
+    return table(["Choice", "Money over five months"], [[k, gain(d)] for k, d in rows])
 
 
 def calibration_table(m: dict) -> str:
@@ -181,7 +192,9 @@ def pilot_table(m: dict) -> str:
         ["Model", "Rows read", "Recall at 5%", "AUC", "Reads or trains, s", "1,000 answers, s",
          "Memory, GB"],
         [[p["model"], f"{p['rows read']:,}", pct(p["recall at 5%"]), f"{p['auc']:.3f}",
-          p["fit, seconds"], p["score 1,000, seconds"], p["peak memory, GB"]] for p in m["pilot"]],
+          p["fit, seconds"], p["score 1,000, seconds"],
+          p["peak memory, GB"] if p["model"] == "TabICLv2" or not i else ""]
+         for i, p in enumerate(m["pilot"])],
     )  # fmt: skip
 
 
@@ -191,7 +204,7 @@ def cost_table(m: dict) -> str:
         for k, c in m["costs"].items()
     ]
     f = m["foundation"]["1"]
-    rows.append(["TabICLv2", f"{m['reads']:,}", "none", f["seconds for 1,000"]])
+    rows.append(["TabICLv2", f"{m['reads']:,}", f["reading, seconds"], f["seconds for 1,000"]])
     head = ["Model", "Rows of the last training", "Training, s", "1,000 answers, s"]
     return table(head, rows)
 
@@ -204,6 +217,7 @@ TABLES = {
     "budget": budget_table,
     "money": money_table,
     "timeline": timeline,
+    "levers": lever_table,
     "calibration": calibration_table,
     "fairness": fairness_table,
     "foundation": foundation_table,
@@ -250,6 +264,12 @@ def results() -> dict:
 
 def main() -> None:
     m, wrong = results(), []
+    for name, svg in charts.draw(m).items():
+        file = ROOT / "docs" / name
+        if not file.exists() or file.read_text() != svg:
+            wrong.append(name)
+            if "--check" not in sys.argv:
+                file.write_text(svg)
     for page in PAGES:
         old = page.read_text()
         new = fill(old, m)

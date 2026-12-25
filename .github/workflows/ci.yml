@@ -14,3 +14,9 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
+      - run: uv run python evals/readme.py --check
+      - name: The check notices a changed number
+        run: |
+          sed -i '0,/<!--=applications:n-->[0-9,]*/s//<!--=applications:n-->1/' README.md
+          if uv run python evals/readme.py --check; then exit 1; fi
+          git checkout README.md

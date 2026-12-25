@@ -1,0 +1,1604 @@
+{
+ "months": [
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "applications": 602961,
+ "frauds": 7133,
+ "budget": 6000,
+ "review": 10,
+ "reads": 10000,
+ "delays": {
+  "models": {
+   "rule": {
+    "0": {
+     "recall in budget": {
+      "mean": 0.2574,
+      "low": 0.2574,
+      "high": 0.2574
+     },
+     "recall at 5%": {
+      "mean": 0.2637,
+      "low": 0.2637,
+      "high": 0.2637
+     },
+     "auc": {
+      "mean": 0.7628,
+      "low": 0.7628,
+      "high": 0.7628
+     },
+     "money": {
+      "mean": 2179460.0,
+      "low": 2179460.0,
+      "high": 2179460.0
+     },
+     "by month": [
+      0.2364,
+      0.2493,
+      0.2558,
+      0.2607,
+      0.2843
+     ]
+    },
+    "1": {
+     "recall in budget": {
+      "mean": 0.2574,
+      "low": 0.2574,
+      "high": 0.2574
+     },
+     "recall at 5%": {
+      "mean": 0.2637,
+      "low": 0.2637,
+      "high": 0.2637
+     },
+     "auc": {
+      "mean": 0.7628,
+      "low": 0.7628,
+      "high": 0.7628
+     },
+     "money": {
+      "mean": 2179460.0,
+      "low": 2179460.0,
+      "high": 2179460.0
+     },
+     "by month": [
+      0.2364,
+      0.2493,
+      0.2558,
+      0.2607,
+      0.2843
+     ]
+    },
+    "2": {
+     "recall in budget": {
+      "mean": 0.2574,
+      "low": 0.2574,
+      "high": 0.2574
+     },
+     "recall at 5%": {
+      "mean": 0.2637,
+      "low": 0.2637,
+      "high": 0.2637
+     },
+     "auc": {
+      "mean": 0.7628,
+      "low": 0.7628,
+      "high": 0.7628
+     },
+     "money": {
+      "mean": 2179460.0,
+      "low": 2179460.0,
+      "high": 2179460.0
+     },
+     "by month": [
+      0.2364,
+      0.2493,
+      0.2558,
+      0.2607,
+      0.2843
+     ]
+    }
+   },
+   "logistic": {
+    "0": {
+     "recall in budget": {
+      "mean": 0.4991,
+      "low": 0.4991,
+      "high": 0.4991
+     },
+     "recall at 5%": {
+      "mean": 0.5231,
+      "low": 0.5231,
+      "high": 0.5231
+     },
+     "auc": {
+      "mean": 0.8907,
+      "low": 0.8907,
+      "high": 0.8907
+     },
+     "money": {
+      "mean": 3411080.0,
+      "low": 3411080.0,
+      "high": 3411080.0
+     },
+     "by month": [
+      0.4655,
+      0.4897,
+      0.4954,
+      0.4945,
+      0.5497
+     ]
+    },
+    "1": {
+     "recall in budget": {
+      "mean": 0.4973,
+      "low": 0.4973,
+      "high": 0.4973
+     },
+     "recall at 5%": {
+      "mean": 0.5221,
+      "low": 0.5221,
+      "high": 0.5221
+     },
+     "auc": {
+      "mean": 0.8904,
+      "low": 0.8904,
+      "high": 0.8904
+     },
+     "money": {
+      "mean": 3375790.0,
+      "low": 3375790.0,
+      "high": 3375790.0
+     },
+     "by month": [
+      0.4641,
+      0.4835,
+      0.4954,
+      0.4917,
+      0.5511
+     ]
+    },
+    "2": {
+     "recall in budget": {
+      "mean": 0.4968,
+      "low": 0.4968,
+      "high": 0.4968
+     },
+     "recall at 5%": {
+      "mean": 0.5219,
+      "low": 0.5219,
+      "high": 0.5219
+     },
+     "auc": {
+      "mean": 0.8897,
+      "low": 0.8897,
+      "high": 0.8897
+     },
+     "money": {
+      "mean": 3383700.0,
+      "low": 3383700.0,
+      "high": 3383700.0
+     },
+     "by month": [
+      0.4634,
+      0.4855,
+      0.4933,
+      0.4924,
+      0.549
+     ]
+    }
+   },
+   "boosting": {
+    "0": {
+     "recall in budget": {
+      "mean": 0.5348,
+      "low": 0.5327,
+      "high": 0.5361
+     },
+     "recall at 5%": {
+      "mean": 0.5611,
+      "low": 0.5594,
+      "high": 0.5625
+     },
+     "auc": {
+      "mean": 0.9021,
+      "low": 0.9014,
+      "high": 0.9026
+     },
+     "money": {
+      "mean": 3674288.0,
+      "low": 3648260.0,
+      "high": 3691110.0
+     },
+     "by month": [
+      0.5103,
+      0.5264,
+      0.5209,
+      0.5233,
+      0.5927
+     ]
+    },
+    "1": {
+     "recall in budget": {
+      "mean": 0.5369,
+      "low": 0.5343,
+      "high": 0.5383
+     },
+     "recall at 5%": {
+      "mean": 0.5612,
+      "low": 0.558,
+      "high": 0.5639
+     },
+     "auc": {
+      "mean": 0.9019,
+      "low": 0.9012,
+      "high": 0.9023
+     },
+     "money": {
+      "mean": 3679684.0,
+      "low": 3638790.0,
+      "high": 3708470.0
+     },
+     "by month": [
+      0.5148,
+      0.5313,
+      0.523,
+      0.5232,
+      0.5916
+     ]
+    },
+    "2": {
+     "recall in budget": {
+      "mean": 0.5313,
+      "low": 0.5292,
+      "high": 0.5329
+     },
+     "recall at 5%": {
+      "mean": 0.5566,
+      "low": 0.5525,
+      "high": 0.5595
+     },
+     "auc": {
+      "mean": 0.9004,
+      "low": 0.8999,
+      "high": 0.9008
+     },
+     "money": {
+      "mean": 3626406.0,
+      "low": 3606440.0,
+      "high": 3640300.0
+     },
+     "by month": [
+      0.4957,
+      0.524,
+      0.5185,
+      0.5246,
+      0.5929
+     ]
+    }
+   },
+   "weighted": {
+    "1": {
+     "recall in budget": {
+      "mean": 0.5344,
+      "low": 0.5319,
+      "high": 0.5381
+     },
+     "recall at 5%": {
+      "mean": 0.56,
+      "low": 0.5571,
+      "high": 0.563
+     },
+     "auc": {
+      "mean": 0.9008,
+      "low": 0.9004,
+      "high": 0.9012
+     },
+     "money": {
+      "mean": 3661880.0,
+      "low": 3631820.0,
+      "high": 3672900.0
+     },
+     "by month": [
+      0.5079,
+      0.5309,
+      0.5232,
+      0.523,
+      0.5867
+     ]
+    },
+    "2": {
+     "recall in budget": {
+      "mean": 0.5301,
+      "low": 0.5292,
+      "high": 0.5316
+     },
+     "recall at 5%": {
+      "mean": 0.5551,
+      "low": 0.5538,
+      "high": 0.5557
+     },
+     "auc": {
+      "mean": 0.8989,
+      "low": 0.8981,
+      "high": 0.8996
+     },
+     "money": {
+      "mean": 3619648.0,
+      "low": 3607540.0,
+      "high": 3626820.0
+     },
+     "by month": [
+      0.4911,
+      0.5244,
+      0.5212,
+      0.5239,
+      0.5892
+     ]
+    }
+   },
+   "fewer labels": {
+    "1": {
+     "recall in budget": {
+      "mean": 0.5348,
+      "low": 0.5337,
+      "high": 0.5364
+     },
+     "recall at 5%": {
+      "mean": 0.5603,
+      "low": 0.5575,
+      "high": 0.5625
+     },
+     "auc": {
+      "mean": 0.9016,
+      "low": 0.9014,
+      "high": 0.9018
+     },
+     "money": {
+      "mean": 3672292.0,
+      "low": 3646990.0,
+      "high": 3690190.0
+     },
+     "by month": [
+      0.507,
+      0.5298,
+      0.5216,
+      0.5243,
+      0.5909
+     ]
+    },
+    "2": {
+     "recall in budget": {
+      "mean": 0.5309,
+      "low": 0.528,
+      "high": 0.534
+     },
+     "recall at 5%": {
+      "mean": 0.5559,
+      "low": 0.5531,
+      "high": 0.5585
+     },
+     "auc": {
+      "mean": 0.9002,
+      "low": 0.8999,
+      "high": 0.9005
+     },
+     "money": {
+      "mean": 3640400.0,
+      "low": 3632110.0,
+      "high": 3649030.0
+     },
+     "by month": [
+      0.4978,
+      0.5244,
+      0.5203,
+      0.5212,
+      0.5901
+     ]
+    }
+   }
+  },
+  "cost of the delay": {
+   "1": {
+    "all": {
+     "difference": 0.002,
+     "low": -0.0003,
+     "high": 0.0043
+    },
+    "fewer labels": {
+     "difference": 0.0,
+     "low": -0.0019,
+     "high": 0.0018
+    },
+    "older labels": {
+     "difference": 0.002,
+     "low": -0.0004,
+     "high": 0.0045
+    }
+   },
+   "2": {
+    "all": {
+     "difference": -0.0036,
+     "low": -0.0069,
+     "high": -0.0004
+    },
+    "fewer labels": {
+     "difference": -0.0039,
+     "low": -0.0063,
+     "high": -0.0018
+    },
+    "older labels": {
+     "difference": 0.0004,
+     "low": -0.0028,
+     "high": 0.0033
+    }
+   }
+  },
+  "against LightGBM": {
+   "rule": {
+    "0": {
+     "difference": -0.2774,
+     "low": -0.2894,
+     "high": -0.2647
+    },
+    "1": {
+     "difference": -0.2795,
+     "low": -0.2911,
+     "high": -0.2666
+    },
+    "2": {
+     "difference": -0.2739,
+     "low": -0.2856,
+     "high": -0.2617
+    }
+   },
+   "logistic": {
+    "0": {
+     "difference": -0.0357,
+     "low": -0.0435,
+     "high": -0.0282
+    },
+    "1": {
+     "difference": -0.0396,
+     "low": -0.0471,
+     "high": -0.0322
+    },
+    "2": {
+     "difference": -0.0344,
+     "low": -0.0416,
+     "high": -0.0272
+    }
+   },
+   "weighted": {
+    "1": {
+     "difference": -0.0024,
+     "low": -0.0051,
+     "high": 0.0003
+    },
+    "2": {
+     "difference": -0.0011,
+     "low": -0.004,
+     "high": 0.0017
+    }
+   }
+  }
+ },
+ "policies": {
+  "1": {
+   "never": {
+    "recall in budget": {
+     "mean": 0.5318,
+     "low": 0.5297,
+     "high": 0.5351
+    },
+    "recall at 5%": {
+     "mean": 0.5558,
+     "low": 0.554,
+     "high": 0.5584
+    },
+    "auc": {
+     "mean": 0.9004,
+     "low": 0.8995,
+     "high": 0.9011
+    },
+    "money": {
+     "mean": 3632380.0,
+     "low": 3598630.0,
+     "high": 3665970.0
+    },
+    "by month": [
+     0.5148,
+     0.524,
+     0.5182,
+     0.5164,
+     0.5856
+    ],
+    "trainings": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "seconds": {
+     "mean": 1.9,
+     "low": 1.5,
+     "high": 2.6
+    },
+    "recall against never": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "money against never": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "money against every month": {
+     "difference": -47304.0,
+     "low": -67260.0,
+     "high": -28257.0
+    }
+   },
+   "every month": {
+    "recall in budget": {
+     "mean": 0.5369,
+     "low": 0.5343,
+     "high": 0.5383
+    },
+    "recall at 5%": {
+     "mean": 0.5612,
+     "low": 0.558,
+     "high": 0.5639
+    },
+    "auc": {
+     "mean": 0.9019,
+     "low": 0.9012,
+     "high": 0.9023
+    },
+    "money": {
+     "mean": 3679684.0,
+     "low": 3638790.0,
+     "high": 3708470.0
+    },
+    "by month": [
+     0.5148,
+     0.5313,
+     0.523,
+     0.5232,
+     0.5916
+    ],
+    "trainings": {
+     "mean": 5.0,
+     "low": 5.0,
+     "high": 5.0
+    },
+    "seconds": {
+     "mean": 17.9,
+     "low": 15.2,
+     "high": 21.0
+    },
+    "recall against never": {
+     "difference": 0.005,
+     "low": 0.0023,
+     "high": 0.0077
+    },
+    "money against never": {
+     "difference": 47304.0,
+     "low": 28257.0,
+     "high": 67260.0
+    },
+    "money against every month": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    }
+   },
+   "when the scores drift": {
+    "recall in budget": {
+     "mean": 0.5318,
+     "low": 0.5297,
+     "high": 0.5351
+    },
+    "recall at 5%": {
+     "mean": 0.5558,
+     "low": 0.554,
+     "high": 0.5584
+    },
+    "auc": {
+     "mean": 0.9004,
+     "low": 0.8995,
+     "high": 0.9011
+    },
+    "money": {
+     "mean": 3632380.0,
+     "low": 3598630.0,
+     "high": 3665970.0
+    },
+    "by month": [
+     0.5148,
+     0.524,
+     0.5182,
+     0.5164,
+     0.5856
+    ],
+    "trainings": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "seconds": {
+     "mean": 2.0,
+     "low": 1.6,
+     "high": 2.6
+    },
+    "recall against never": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "money against never": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "money against every month": {
+     "difference": -47304.0,
+     "low": -67260.0,
+     "high": -28257.0
+    }
+   },
+   "when the result drops": {
+    "recall in budget": {
+     "mean": 0.5318,
+     "low": 0.5297,
+     "high": 0.5351
+    },
+    "recall at 5%": {
+     "mean": 0.5558,
+     "low": 0.554,
+     "high": 0.5584
+    },
+    "auc": {
+     "mean": 0.9004,
+     "low": 0.8995,
+     "high": 0.9011
+    },
+    "money": {
+     "mean": 3632380.0,
+     "low": 3598630.0,
+     "high": 3665970.0
+    },
+    "by month": [
+     0.5148,
+     0.524,
+     0.5182,
+     0.5164,
+     0.5856
+    ],
+    "trainings": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "seconds": {
+     "mean": 1.8,
+     "low": 1.5,
+     "high": 2.1
+    },
+    "recall against never": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "money against never": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "money against every month": {
+     "difference": -47304.0,
+     "low": -67260.0,
+     "high": -28257.0
+    }
+   }
+  },
+  "2": {
+   "never": {
+    "recall in budget": {
+     "mean": 0.5205,
+     "low": 0.5187,
+     "high": 0.5226
+    },
+    "recall at 5%": {
+     "mean": 0.5468,
+     "low": 0.5409,
+     "high": 0.55
+    },
+    "auc": {
+     "mean": 0.8964,
+     "low": 0.896,
+     "high": 0.8968
+    },
+    "money": {
+     "mean": 3556008.0,
+     "low": 3526270.0,
+     "high": 3571450.0
+    },
+    "by month": [
+     0.4957,
+     0.5101,
+     0.5073,
+     0.5183,
+     0.5703
+    ],
+    "trainings": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "seconds": {
+     "mean": 1.0,
+     "low": 0.8,
+     "high": 1.4
+    },
+    "recall against never": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "money against never": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "money against every month": {
+     "difference": -70398.0,
+     "low": -98109.0,
+     "high": -43228.0
+    }
+   },
+   "every month": {
+    "recall in budget": {
+     "mean": 0.5313,
+     "low": 0.5292,
+     "high": 0.5329
+    },
+    "recall at 5%": {
+     "mean": 0.5566,
+     "low": 0.5525,
+     "high": 0.5595
+    },
+    "auc": {
+     "mean": 0.9004,
+     "low": 0.8999,
+     "high": 0.9008
+    },
+    "money": {
+     "mean": 3626406.0,
+     "low": 3606440.0,
+     "high": 3640300.0
+    },
+    "by month": [
+     0.4957,
+     0.524,
+     0.5185,
+     0.5246,
+     0.5929
+    ],
+    "trainings": {
+     "mean": 5.0,
+     "low": 5.0,
+     "high": 5.0
+    },
+    "seconds": {
+     "mean": 14.1,
+     "low": 11.6,
+     "high": 16.1
+    },
+    "recall against never": {
+     "difference": 0.0108,
+     "low": 0.0068,
+     "high": 0.0149
+    },
+    "money against never": {
+     "difference": 70398.0,
+     "low": 43228.0,
+     "high": 98109.0
+    },
+    "money against every month": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    }
+   },
+   "when the scores drift": {
+    "recall in budget": {
+     "mean": 0.5205,
+     "low": 0.5187,
+     "high": 0.5226
+    },
+    "recall at 5%": {
+     "mean": 0.5468,
+     "low": 0.5409,
+     "high": 0.55
+    },
+    "auc": {
+     "mean": 0.8964,
+     "low": 0.896,
+     "high": 0.8968
+    },
+    "money": {
+     "mean": 3556008.0,
+     "low": 3526270.0,
+     "high": 3571450.0
+    },
+    "by month": [
+     0.4957,
+     0.5101,
+     0.5073,
+     0.5183,
+     0.5703
+    ],
+    "trainings": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "seconds": {
+     "mean": 1.0,
+     "low": 0.8,
+     "high": 1.4
+    },
+    "recall against never": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "money against never": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "money against every month": {
+     "difference": -70398.0,
+     "low": -98109.0,
+     "high": -43228.0
+    }
+   },
+   "when the result drops": {
+    "recall in budget": {
+     "mean": 0.5205,
+     "low": 0.5187,
+     "high": 0.5226
+    },
+    "recall at 5%": {
+     "mean": 0.5468,
+     "low": 0.5409,
+     "high": 0.55
+    },
+    "auc": {
+     "mean": 0.8964,
+     "low": 0.896,
+     "high": 0.8968
+    },
+    "money": {
+     "mean": 3556008.0,
+     "low": 3526270.0,
+     "high": 3571450.0
+    },
+    "by month": [
+     0.4957,
+     0.5101,
+     0.5073,
+     0.5183,
+     0.5703
+    ],
+    "trainings": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "seconds": {
+     "mean": 1.0,
+     "low": 0.8,
+     "high": 1.1
+    },
+    "recall against never": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "money against never": {
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "money against every month": {
+     "difference": -70398.0,
+     "low": -98109.0,
+     "high": -43228.0
+    }
+   }
+  }
+ },
+ "alarms": [
+  {
+   "month": 3,
+   "applications": 150936,
+   "share of fraud": 0.00922,
+   "recall in budget": 0.5148,
+   "score psi, known at the start": null,
+   "score psi, 2 months late": null,
+   "input psi, known at the start": null,
+   "drop, known at the start": null,
+   "alarms with a fixed cut": 6000,
+   "false alarms with a fixed cut": 0.0353
+  },
+  {
+   "month": 4,
+   "applications": 127691,
+   "share of fraud": 0.01137,
+   "recall in budget": 0.524,
+   "score psi, known at the start": 0.025056238035760525,
+   "score psi, 2 months late": 0.01954409382343379,
+   "input psi, known at the start": 3.0454260107476427,
+   "drop, known at the start": null,
+   "alarms with a fixed cut": 5291,
+   "false alarms with a fixed cut": 0.0362
+  },
+  {
+   "month": 5,
+   "applications": 119323,
+   "share of fraud": 0.01183,
+   "recall in budget": 0.5182,
+   "score psi, known at the start": 0.04961144615105954,
+   "score psi, 2 months late": 0.039281332684956594,
+   "input psi, known at the start": 4.203812224855132,
+   "drop, known at the start": -0.010864611517279799,
+   "alarms with a fixed cut": 2977,
+   "false alarms with a fixed cut": 0.0206
+  },
+  {
+   "month": 6,
+   "applications": 108168,
+   "share of fraud": 0.01341,
+   "recall in budget": 0.5164,
+   "score psi, known at the start": 0.0115410590266586,
+   "score psi, 2 months late": 0.015843053871467186,
+   "input psi, known at the start": 5.1708782600004435,
+   "drop, known at the start": -0.012188587958811059,
+   "alarms with a fixed cut": 3334,
+   "false alarms with a fixed cut": 0.0258
+  },
+  {
+   "month": 7,
+   "applications": 96843,
+   "share of fraud": 0.01475,
+   "recall in budget": 0.5856,
+   "score psi, known at the start": 0.024187732438899892,
+   "score psi, 2 months late": 0.021830811203627256,
+   "input psi, known at the start": 5.105611656506539,
+   "drop, known at the start": -0.01735558555542016,
+   "alarms with a fixed cut": 2439,
+   "false alarms with a fixed cut": 0.0197
+  }
+ ],
+ "budget and money": {
+  "by size": [
+   {
+    "a day": 50,
+    "recall": {
+     "mean": 0.2608,
+     "low": 0.2592,
+     "high": 0.2626
+    },
+    "fraud among the reviewed": {
+     "mean": 0.248,
+     "low": 0.2465,
+     "high": 0.2497
+    },
+    "money": {
+     "mean": 2185272.0,
+     "low": 2165520.0,
+     "high": 2215210.0
+    }
+   },
+   {
+    "a day": 100,
+    "recall": {
+     "mean": 0.3874,
+     "low": 0.3869,
+     "high": 0.3879
+    },
+    "fraud among the reviewed": {
+     "mean": 0.1842,
+     "low": 0.184,
+     "high": 0.1845
+    },
+    "money": {
+     "mean": 2924134.0,
+     "low": 2902790.0,
+     "high": 2935660.0
+    }
+   },
+   {
+    "a day": 200,
+    "recall": {
+     "mean": 0.5369,
+     "low": 0.5343,
+     "high": 0.5383
+    },
+    "fraud among the reviewed": {
+     "mean": 0.1276,
+     "low": 0.127,
+     "high": 0.128
+    },
+    "money": {
+     "mean": 3679684.0,
+     "low": 3638790.0,
+     "high": 3708470.0
+    }
+   },
+   {
+    "a day": 400,
+    "recall": {
+     "mean": 0.6901,
+     "low": 0.6883,
+     "high": 0.6923
+    },
+    "fraud among the reviewed": {
+     "mean": 0.082,
+     "low": 0.0818,
+     "high": 0.0823
+    },
+    "money": {
+     "mean": 4172412.0,
+     "low": 4149950.0,
+     "high": 4190310.0
+    }
+   }
+  ],
+  "by cost": [
+   {
+    "review": 5,
+    "share of the limit lost": 1.0,
+    "money": {
+     "mean": 3829684.0,
+     "low": 3788790.0,
+     "high": 3858470.0
+    }
+   },
+   {
+    "review": 5,
+    "share of the limit lost": 0.5,
+    "money": {
+     "mean": 1839842.0,
+     "low": 1819395.0,
+     "high": 1854235.0
+    }
+   },
+   {
+    "review": 10,
+    "share of the limit lost": 1.0,
+    "money": {
+     "mean": 3679684.0,
+     "low": 3638790.0,
+     "high": 3708470.0
+    }
+   },
+   {
+    "review": 10,
+    "share of the limit lost": 0.5,
+    "money": {
+     "mean": 1689842.0,
+     "low": 1669395.0,
+     "high": 1704235.0
+    }
+   },
+   {
+    "review": 20,
+    "share of the limit lost": 1.0,
+    "money": {
+     "mean": 3379684.0,
+     "low": 3338790.0,
+     "high": 3408470.0
+    }
+   },
+   {
+    "review": 20,
+    "share of the limit lost": 0.5,
+    "money": {
+     "mean": 1389842.0,
+     "low": 1369395.0,
+     "high": 1404235.0
+    }
+   }
+  ],
+  "order": {
+   "by probability": {
+    "recall": 0.5369,
+    "money": {
+     "mean": 3679684.0,
+     "low": 3638790.0,
+     "high": 3708470.0
+    }
+   },
+   "by expected loss": {
+    "recall": 0.467,
+    "money": {
+     "mean": 4000110.0,
+     "low": 3980610.0,
+     "high": 4015270.0
+    }
+   },
+   "money, difference": {
+    "difference": 320426.0,
+    "low": 272539.0,
+    "high": 368616.0
+   },
+   "recall, difference": {
+    "difference": -0.0698,
+    "low": -0.0791,
+    "high": -0.0614
+   }
+  }
+ },
+ "levers": {
+  "labels at once instead of one month late": {
+   "difference": -5396.0,
+   "low": -24001.0,
+   "high": 12275.0
+  },
+  "train every month instead of never": {
+   "difference": 47304.0,
+   "low": 28257.0,
+   "high": 67260.0
+  },
+  "LightGBM instead of logistic regression": {
+   "difference": 303894.0,
+   "low": 251134.0,
+   "high": 362436.0
+  },
+  "review by expected loss instead of probability": {
+   "difference": 320426.0,
+   "low": 272539.0,
+   "high": 368616.0
+  },
+  "400 reviews a day instead of 200": {
+   "difference": 492728.0,
+   "low": 443641.0,
+   "high": 542167.0
+  }
+ },
+ "calibration": {
+  "0": [
+   {
+    "month": 3,
+    "share then": 0.00981,
+    "share now, estimated": 0.00854,
+    "share now": 0.00922,
+    "raw": 0.0051,
+    "corrected": 0.00345,
+    "loss raw": 0.03898,
+    "loss corrected": 0.03838
+   },
+   {
+    "month": 4,
+    "share then": 0.00965,
+    "share now, estimated": 0.04421,
+    "share now": 0.01137,
+    "raw": 0.00152,
+    "corrected": 0.03598,
+    "loss raw": 0.04494,
+    "loss corrected": 0.06892
+   },
+   {
+    "month": 5,
+    "share then": 0.00998,
+    "share now, estimated": 0.04735,
+    "share now": 0.01183,
+    "raw": 0.00337,
+    "corrected": 0.02486,
+    "loss raw": 0.04777,
+    "loss corrected": 0.06094
+   },
+   {
+    "month": 6,
+    "share then": 0.01025,
+    "share now, estimated": 0.00562,
+    "share now": 0.01341,
+    "raw": 0.00305,
+    "corrected": 0.00711,
+    "loss raw": 0.05318,
+    "loss corrected": 0.05623
+   },
+   {
+    "month": 7,
+    "share then": 0.01063,
+    "share now, estimated": 0.01908,
+    "share now": 0.01475,
+    "raw": 0.00537,
+    "corrected": 0.0021,
+    "loss raw": 0.05668,
+    "loss corrected": 0.05548
+   }
+  ],
+  "1": [
+   {
+    "month": 3,
+    "share then": 0.01037,
+    "share now, estimated": 0.01189,
+    "share now": 0.00922,
+    "raw": 0.00605,
+    "corrected": 0.00797,
+    "loss raw": 0.03942,
+    "loss corrected": 0.04041
+   },
+   {
+    "month": 4,
+    "share then": 0.00981,
+    "share now, estimated": 0.07997,
+    "share now": 0.01137,
+    "raw": 0.0037,
+    "corrected": 0.07392,
+    "loss raw": 0.04546,
+    "loss corrected": 0.11128
+   },
+   {
+    "month": 5,
+    "share then": 0.00965,
+    "share now, estimated": 0.06365,
+    "share now": 0.01183,
+    "raw": 0.00319,
+    "corrected": 0.03865,
+    "loss raw": 0.04769,
+    "loss corrected": 0.07327
+   },
+   {
+    "month": 6,
+    "share then": 0.00998,
+    "share now, estimated": 0.00244,
+    "share now": 0.01341,
+    "raw": 0.00358,
+    "corrected": 0.01063,
+    "loss raw": 0.05343,
+    "loss corrected": 0.06445
+   },
+   {
+    "month": 7,
+    "share then": 0.01025,
+    "share now, estimated": 0.01865,
+    "share now": 0.01475,
+    "raw": 0.00568,
+    "corrected": 0.00216,
+    "loss raw": 0.05685,
+    "loss corrected": 0.05544
+   }
+  ],
+  "2": [
+   {
+    "month": 3,
+    "share then": 0.01133,
+    "share now, estimated": 0.03164,
+    "share now": 0.00922,
+    "raw": 0.00796,
+    "corrected": 0.03179,
+    "loss raw": 0.04067,
+    "loss corrected": 0.05992
+   },
+   {
+    "month": 4,
+    "share then": 0.01037,
+    "share now, estimated": 0.04718,
+    "share now": 0.01137,
+    "raw": 0.0047,
+    "corrected": 0.04569,
+    "loss raw": 0.04587,
+    "loss corrected": 0.07916
+   },
+   {
+    "month": 5,
+    "share then": 0.00981,
+    "share now, estimated": 0.09111,
+    "share now": 0.01183,
+    "raw": 0.00199,
+    "corrected": 0.06443,
+    "loss raw": 0.04753,
+    "loss corrected": 0.10074
+   },
+   {
+    "month": 6,
+    "share then": 0.00965,
+    "share now, estimated": 0.0334,
+    "share now": 0.01341,
+    "raw": 0.00336,
+    "corrected": 0.01852,
+    "loss raw": 0.05339,
+    "loss corrected": 0.06117
+   },
+   {
+    "month": 7,
+    "share then": 0.00998,
+    "share now, estimated": 0.00725,
+    "share now": 0.01475,
+    "raw": 0.00611,
+    "corrected": 0.00825,
+    "loss raw": 0.05727,
+    "loss corrected": 0.05969
+   }
+  ],
+  "curve, delay 1": [
+   {
+    "said": 0.00049,
+    "seen": 0.0001,
+    "n": 30149
+   },
+   {
+    "said": 0.00077,
+    "seen": 0.00033,
+    "n": 30148
+   },
+   {
+    "said": 0.00099,
+    "seen": 0.0004,
+    "n": 30148
+   },
+   {
+    "said": 0.00121,
+    "seen": 0.00053,
+    "n": 30148
+   },
+   {
+    "said": 0.00145,
+    "seen": 0.00066,
+    "n": 30148
+   },
+   {
+    "said": 0.00171,
+    "seen": 0.00063,
+    "n": 30148
+   },
+   {
+    "said": 0.002,
+    "seen": 0.00143,
+    "n": 30148
+   },
+   {
+    "said": 0.00232,
+    "seen": 0.00149,
+    "n": 30148
+   },
+   {
+    "said": 0.0027,
+    "seen": 0.00126,
+    "n": 30148
+   },
+   {
+    "said": 0.00315,
+    "seen": 0.00202,
+    "n": 30148
+   },
+   {
+    "said": 0.00369,
+    "seen": 0.00232,
+    "n": 30148
+   },
+   {
+    "said": 0.00435,
+    "seen": 0.00342,
+    "n": 30148
+   },
+   {
+    "said": 0.00519,
+    "seen": 0.00388,
+    "n": 30148
+   },
+   {
+    "said": 0.00629,
+    "seen": 0.00507,
+    "n": 30148
+   },
+   {
+    "said": 0.00778,
+    "seen": 0.00723,
+    "n": 30148
+   },
+   {
+    "said": 0.00995,
+    "seen": 0.00995,
+    "n": 30148
+   },
+   {
+    "said": 0.01339,
+    "seen": 0.01426,
+    "n": 30148
+   },
+   {
+    "said": 0.01955,
+    "seen": 0.02136,
+    "n": 30148
+   },
+   {
+    "said": 0.03362,
+    "seen": 0.03735,
+    "n": 30148
+   },
+   {
+    "said": 0.12358,
+    "seen": 0.12289,
+    "n": 30148
+   }
+  ]
+ },
+ "fairness": {
+  "one cut": {
+   "false alarms": {
+    "50 and older": {
+     "mean": 0.1201,
+     "low": 0.1188,
+     "high": 0.1223
+    },
+    "younger": {
+     "mean": 0.0351,
+     "low": 0.0346,
+     "high": 0.0353
+    }
+   },
+   "recall": 0.5612
+  },
+  "one cut per group": {
+   "false alarms": {
+    "50 and older": {
+     "mean": 0.05,
+     "low": 0.05,
+     "high": 0.05
+    },
+    "younger": {
+     "mean": 0.05,
+     "low": 0.05,
+     "high": 0.05
+    }
+   },
+   "recall": 0.5232
+  },
+  "recall, difference": {
+   "difference": -0.038,
+   "low": -0.0446,
+   "high": -0.0318
+  },
+  "share of fraud": {
+   "50 and older": 0.02491,
+   "younger": 0.009
+  },
+  "share of applicants of 50 and older": 0.178
+ },
+ "controls": {
+  "labels shuffled": {
+   "auc": {
+    "mean": 0.493,
+    "low": 0.4858,
+    "high": 0.4985
+   },
+   "recall at 5%": {
+    "mean": 0.0479,
+    "low": 0.0418,
+    "high": 0.051
+   }
+  },
+  "random split": {
+   "recall in budget": {
+    "mean": 0.5345,
+    "low": 0.5325,
+    "high": 0.5358
+   },
+   "recall at 5%": {
+    "mean": 0.5604,
+    "low": 0.5597,
+    "high": 0.562
+   },
+   "against the split in time": {
+    "difference": -0.0024,
+    "low": -0.0053,
+    "high": 0.0003
+   }
+  },
+  "months shuffled": {
+   "highest score psi": 0.00016,
+   "highest input psi": 0.0003,
+   "older labels": {
+    "1": {
+     "difference": 0.0006,
+     "low": -0.0019,
+     "high": 0.0031
+    },
+    "2": {
+     "difference": -0.0006,
+     "low": -0.0037,
+     "high": 0.0024
+    }
+   }
+  },
+  "one input moved": {
+   "psi before": 0.0212,
+   "psi after": 3.9849
+  }
+ },
+ "costs": {
+  "rule": {
+   "fit, seconds": 0.0,
+   "trained on": 794989,
+   "seconds for 1,000": 0.0
+  },
+  "logistic": {
+   "fit, seconds": 20.9,
+   "trained on": 794989,
+   "seconds for 1,000": 0.004
+  },
+  "boosting": {
+   "fit, seconds": 5.2,
+   "trained on": 794989,
+   "seconds for 1,000": 0.002
+  },
+  "weighted": {
+   "fit, seconds": 8.5,
+   "trained on": 794989,
+   "seconds for 1,000": 0.002
+  }
+ },
+ "foundation": {
+  "0": {
+   "TabICLv2": 0.5487,
+   "LightGBM, same sample": 0.525,
+   "LightGBM, all of the past": 0.5651,
+   "against the same sample": {
+    "difference": 0.0237,
+    "low": 0.0168,
+    "high": 0.031
+   },
+   "against all of the past": {
+    "difference": -0.0164,
+    "low": -0.0223,
+    "high": -0.0107
+   },
+   "reading, seconds": 114.5,
+   "seconds for 1,000": 8.467
+  },
+  "1": {
+   "TabICLv2": 0.5543,
+   "LightGBM, same sample": 0.5354,
+   "LightGBM, all of the past": 0.564,
+   "against the same sample": {
+    "difference": 0.0189,
+    "low": 0.0122,
+    "high": 0.0265
+   },
+   "against all of the past": {
+    "difference": -0.0097,
+    "low": -0.0153,
+    "high": -0.004
+   },
+   "reading, seconds": 79.3,
+   "seconds for 1,000": 5.848
+  },
+  "2": {
+   "TabICLv2": 0.556,
+   "LightGBM, same sample": 0.5295,
+   "LightGBM, all of the past": 0.5591,
+   "against the same sample": {
+    "difference": 0.0265,
+    "low": 0.0193,
+    "high": 0.0339
+   },
+   "against all of the past": {
+    "difference": -0.0031,
+    "low": -0.0085,
+    "high": 0.0028
+   },
+   "reading, seconds": 116.0,
+   "seconds for 1,000": 8.696
+  }
+ }
+}

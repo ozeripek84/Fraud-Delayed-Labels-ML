@@ -61,6 +61,11 @@ def in_budget(rows, score, budget: int = metrics.BUDGET) -> np.ndarray:
     return metrics.picked(score, budget)
 
 
+def by_loss(rows, score) -> np.ndarray:
+    """The applications with the highest probability times credit limit."""
+    return metrics.picked(score * rows[LIMIT].to_numpy(dtype=float))
+
+
 def at_fpr(rows, score) -> np.ndarray:
     honest = (rows[TARGET] == 0).to_numpy()
     return score > np.quantile(score[honest], 1 - metrics.FPR, method="higher")
@@ -201,6 +206,7 @@ def alarms(table) -> list[dict]:
     first = runs[0]
     rows, score = first.months[MONTHS[0]]
     cut = np.sort(score)[::-1][metrics.BUDGET - 1]  # stops 6,000 in the first month, then fixed
+    late = seeds(table, "never", 2)[0].notes[0]["states"]
     out = []
     for i, month in enumerate(MONTHS):
         rows, score = first.months[month]
@@ -215,6 +221,7 @@ def alarms(table) -> list[dict]:
                     statistics.mean(recall_of_month(r, month) for r in runs), 4
                 ),
                 "score psi, known at the start": state.get("score_psi"),
+                "score psi, 2 months late": late[i - 1]["score_psi"] if i else None,
                 "input psi, known at the start": state.get("input_psi"),
                 "drop, known at the start": state.get("drop"),
                 "alarms with a fixed cut": int((score >= cut).sum()),
@@ -254,9 +261,6 @@ def budget(runs: list[Scores]) -> dict:
                 }
             )
 
-    def by_loss(rows, s):
-        return metrics.picked(s * rows[LIMIT].to_numpy(dtype=float))
-
     a, b = caught(runs, by_loss), caught(runs, in_budget)
     for name, choose, c in (("by probability", in_budget, b), ("by expected loss", by_loss, a)):
         out["order"][name] = {
@@ -265,6 +269,36 @@ def budget(runs: list[Scores]) -> dict:
         }
     out["order"]["money, difference"] = difference(a, b, "money")
     out["order"]["recall, difference"] = difference(a, b)
+    return out
+
+
+def levers(table, runs: dict) -> dict:
+    """What each choice is worth, in money over the five months, everything else as in the main
+    setup: LightGBM, trained every month, labels one month late, 200 reviews a day."""
+    main = runs["boosting", 1]
+    base, every = caught(main, in_budget), {}
+
+    def twice(rows, s):
+        return in_budget(rows, s, 2 * metrics.BUDGET)
+
+    every["labels at once instead of one month late"] = (
+        caught(runs["boosting", 0], in_budget),
+        base,
+    )
+    every["train every month instead of never"] = (
+        base,
+        caught(seeds(table, "never", 1), in_budget),
+    )
+    every["LightGBM instead of logistic regression"] = (
+        base,
+        caught(runs["logistic", 1], in_budget),
+    )
+    every["review by expected loss instead of probability"] = (caught(main, by_loss), base)
+    every["400 reviews a day instead of 200"] = (caught(main, twice), base)
+    out = {name: difference(a, b, "money") for name, (a, b) in every.items()}
+    more = REVIEW * metrics.BUDGET * len(MONTHS)  # twice the reviews cost twice as much
+    last = out["400 reviews a day instead of 200"]
+    out["400 reviews a day instead of 200"] = {k: v - more for k, v in last.items()}
     return out
 
 
@@ -359,6 +393,7 @@ def foundation(table) -> dict:
             "LightGBM, all of the past": round(float(stopped["full"]["stopped"].mean()), 4),
             "against the same sample": difference(stopped["new"], stopped["same"]),
             "against all of the past": difference(stopped["new"], stopped["full"]),
+            "reading, seconds": round(statistics.mean(n["fit"] for n in new[0].notes), 1),
             "seconds for 1,000": per_thousand(new[0].notes),
         }  # fmt: skip
     return out
@@ -426,10 +461,12 @@ def main() -> None:
         "frauds": int(later[TARGET].sum()),
         "budget": metrics.BUDGET,
         "review": REVIEW,
+        "reads": stream.READS,
         "delays": delays(runs),
         "policies": policies(table, runs),
         "alarms": alarms(table),
         "budget and money": budget(runs["boosting", 1]),
+        "levers": levers(table, runs),
         "calibration": calibration(runs),
         "fairness": fairness(runs["boosting", 1]),
         "controls": controls(whole, table, runs),

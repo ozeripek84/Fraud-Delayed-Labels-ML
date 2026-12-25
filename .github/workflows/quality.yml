@@ -25,3 +25,18 @@ jobs:
       - run: uv run fraud gate --floor "$FLOOR"
       - name: The gate can turn red
         run: if uv run fraud gate --floor 0.99; then exit 1; fi
+      - name: The other commands of the README
+        run: |
+          uv run fraud monitor
+          uv run fraud predict --out scores.csv && wc -l scores.csv
+          uv run fraud serve & sleep 15
+          curl -sf http://127.0.0.1:8000/health
+          one='{"income":0.9,"name_email_similarity":0.1,"current_address_months_count":20,"customer_age":50,
+            "days_since_request":0.01,"payment_type":"AC","zip_count_4w":1500,"bank_branch_count_8w":1,
+            "date_of_birth_distinct_emails_4w":4,"employment_status":"CA","credit_risk_score":250,"email_is_free":1,
+            "housing_status":"BA","phone_home_valid":0,"phone_mobile_valid":1,"has_other_cards":0,
+            "proposed_credit_limit":1500,"foreign_request":0,"source":"INTERNET","session_length_in_minutes":5,
+            "device_os":"windows","keep_alive_session":0,"device_distinct_emails_8w":1}'
+          curl -sf http://127.0.0.1:8000/score -H "content-type: application/json" -d "$one" | tee answer.json
+          grep -q '"review":true' answer.json
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/score -H "content-type: application/json" -d "${one/50/7}")" = 422

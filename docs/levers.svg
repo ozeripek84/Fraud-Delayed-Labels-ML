@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 298" width="720" height="298" role="img" aria-label="Money that each choice is worth" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<rect width="720" height="298" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">What each choice is worth</text>
+<text x="20.0" y="50.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Money over five months, 1 = one unit of the credit limit. Thin line: 95% interval.</text>
+<text x="306.0" y="100.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">400 reviews a day instead of 200</text>
+<path d="M333.1 86H598.9Q602.9 86 602.9 90.0V102.0Q602.9 106 598.9 106H333.1Z" fill="#257de0"/>
+<line x1="576.1" y1="96.0" x2="630.0" y2="96.0" stroke="#191919" stroke-width="1.5"/>
+<text x="640.0" y="100.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">+493k</text>
+<text x="306.0" y="140.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">review by expected loss instead of probability</text>
+<path d="M333.1 126H504.6Q508.6 126 508.6 130.0V142.0Q508.6 146 504.6 146H333.1Z" fill="#257de0"/>
+<line x1="482.4" y1="136.0" x2="535.0" y2="136.0" stroke="#191919" stroke-width="1.5"/>
+<text x="545.0" y="140.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">+320k</text>
+<text x="306.0" y="180.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">LightGBM instead of logistic regression</text>
+<path d="M333.1 166H495.5Q499.5 166 499.5 170.0V182.0Q499.5 186 495.5 186H333.1Z" fill="#257de0"/>
+<line x1="470.6" y1="176.0" x2="531.6" y2="176.0" stroke="#191919" stroke-width="1.5"/>
+<text x="541.6" y="180.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">+304k</text>
+<text x="306.0" y="220.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">train every month instead of never</text>
+<path d="M333.1 206H355.0Q359.0 206 359.0 210.0V222.0Q359.0 226 355.0 226H333.1Z" fill="#257de0"/>
+<line x1="348.6" y1="216.0" x2="370.0" y2="216.0" stroke="#191919" stroke-width="1.5"/>
+<text x="380.0" y="220.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">+47k</text>
+<text x="306.0" y="260.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">labels at once instead of one month late</text>
+<path d="M333.1 246H331.7Q330.2 246 330.2 247.5V264.5Q330.2 266 331.7 266H333.1Z" fill="#257de0"/>
+<line x1="320.0" y1="256.0" x2="339.9" y2="256.0" stroke="#191919" stroke-width="1.5"/>
+<text x="349.9" y="260.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">-5k</text>
+<line x1="333.1" y1="78.0" x2="333.1" y2="278.0" stroke="#666666" stroke-width="1.0"/>
+</svg>

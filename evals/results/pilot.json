@@ -1,0 +1,9 @@
+[
+{"model": "LightGBM", "rows read": 260060, "recall at 5%": 0.5401, "auc": 0.8883, "fit, seconds": 1.6, "score 1,000, seconds": 0.0, "peak memory, GB": 0.6},
+{"model": "LightGBM", "rows read": 3000, "recall at 5%": 0.4199, "auc": 0.8334, "fit, seconds": 0.0, "score 1,000, seconds": 0.0, "peak memory, GB": 0.6},
+{"model": "TabICLv2", "rows read": 3000, "recall at 5%": 0.5259, "auc": 0.8774, "fit, seconds": 22.3, "score 1,000, seconds": 4.8, "peak memory, GB": 3.5},
+{"model": "LightGBM", "rows read": 10000, "recall at 5%": 0.5167, "auc": 0.8815, "fit, seconds": 0.1, "score 1,000, seconds": 0.0, "peak memory, GB": 3.5},
+{"model": "TabICLv2", "rows read": 10000, "recall at 5%": 0.5384, "auc": 0.8893, "fit, seconds": 100.9, "score 1,000, seconds": 7.9, "peak memory, GB": 5.8},
+{"model": "LightGBM", "rows read": 30000, "recall at 5%": 0.5334, "auc": 0.8866, "fit, seconds": 0.2, "score 1,000, seconds": 0.0, "peak memory, GB": 5.8},
+{"model": "TabICLv2", "rows read": 30000, "recall at 5%": 0.5359, "auc": 0.8901, "fit, seconds": 615.9, "score 1,000, seconds": 15.98, "peak memory, GB": 14.9}
+]
