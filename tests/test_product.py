@@ -122,6 +122,13 @@ def test_the_service_warns_outside_the_training_range(client, one):
     assert after - before == {"proposed_credit_limit"}
 
 
+def test_the_highest_value_of_the_training_data_is_inside(table, monkeypatch):
+    monkeypatch.setattr(models, "tuned", lambda name: SMALL)
+    share = table["income"].clip(upper=90) / 100
+    ours = product.train(table.assign(income=share.astype("float32")), 6, 1)
+    assert ours.outside({"income": 0.9}) == [] and ours.outside({"income": 0.91}) == ["income"]
+
+
 def test_the_service_sees_drift(client, one, monkeypatch):
     monkeypatch.setattr(service, "ENOUGH", 20)
     for _ in range(20):  # twenty times the same application is not a month of a bank

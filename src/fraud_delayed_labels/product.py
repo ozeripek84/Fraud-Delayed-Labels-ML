@@ -63,7 +63,9 @@ def train(
         "share of fraud": float(np.mean(k.y)),
         "cut": float(np.sort(score)[::-1][min(budget, len(score)) - 1]),
         "budget": budget,
-        "limits": {c: [float(k.x[c].min()), float(k.x[c].max())] for c in numbers},
+        "limits": {  # rounded: 0.9 is stored as 0.89999998
+            c: [round(float(v), 6) for v in (k.x[c].min(), k.x[c].max())] for c in numbers
+        },
         "watch": {
             c: {"cuts": cuts, "counts": metrics.counts(x[c], cuts).tolist()}
             for c, cuts in watch.items()

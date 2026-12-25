@@ -38,5 +38,5 @@ jobs:
             "proposed_credit_limit":1500,"foreign_request":0,"source":"INTERNET","session_length_in_minutes":5,
             "device_os":"windows","keep_alive_session":0,"device_distinct_emails_8w":1}'
           curl -sf http://127.0.0.1:8000/score -H "content-type: application/json" -d "$one" | tee answer.json
-          grep -q '"review":true' answer.json
+          grep -q '"review":true' answer.json && grep -q '"outside_training_range":\[\]' answer.json
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/score -H "content-type: application/json" -d "${one/50/7}")" = 422
