@@ -3,6 +3,7 @@
 import json
 import sys
 
+import measure
 import numpy as np
 import pandas as pd
 import pytest
@@ -54,3 +55,29 @@ def test_fewer_labels_keep_the_months_of_the_past(table):
     less = stream.cut(table, 2, 0)(k, 6)
     assert len(less.y) == (table[data.MONTH] <= 3).sum()
     assert less.x.index.max() > (table[data.MONTH] <= 4).sum()
+
+
+def test_every_number_of_the_readme_is_measured(monkeypatch, table, tmp_path):
+    """From the jobs to measured.json. Random scores are enough here."""
+    monkeypatch.setattr(measure, "RESULTS", tmp_path)
+    monkeypatch.setattr(measure, "DRAWS", 20)
+    monkeypatch.setattr(measure.Scores, "rows", [])
+    monkeypatch.setattr(metrics, "BUDGET", 60)
+    monkeypatch.setattr(stream, "HONEST", 100)
+    monkeypatch.setattr(models, "Foundation", lambda size: models.Rule())
+    monkeypatch.setattr(stream, "READS", 300)
+    monkeypatch.setattr(stream, "SEEDS", range(2))
+    for argv in ([], ["--foundation"]):
+        monkeypatch.setattr(sys, "argv", ["stream", *argv])
+        stream.main()
+    measure.main()
+    found = json.loads((tmp_path / "measured.json").read_text())
+    later = table[table[data.MONTH] >= replay.FIRST]
+    assert found["frauds"] == later[data.TARGET].sum()
+    delays = found["delays"]
+    parts = delays["cost of the delay"]["2"]
+    whole = parts["fewer labels"]["difference"] + parts["older labels"]["difference"]
+    assert whole == pytest.approx(parts["all"]["difference"], abs=2e-4)
+    assert delays["models"]["rule"]["0"] == delays["models"]["rule"]["2"]  # it never learns
+    assert found["policies"]["1"]["never"]["money against never"]["difference"] == 0
+    assert set(found["policies"]["2"]) == {p.name for p in replay.POLICIES}
