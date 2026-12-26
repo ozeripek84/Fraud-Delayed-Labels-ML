@@ -16,10 +16,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
-      - uses: actions/cache@v6
-        with:
-          path: data/base.parquet
-          key: baf-${{ hashFiles('src/fraud_delayed_labels/data.py') }}
       - run: uv sync --locked
       - run: uv run fraud train
       - run: uv run fraud gate --floor "$FLOOR"
