@@ -249,6 +249,8 @@ uv run fraud monitor                   # drift, alarms and the newest known resu
 uv run fraud serve                     # http://127.0.0.1:8000/docs
 ```
 
+[walkthrough.ipynb](walkthrough.ipynb) tells the project step by step, with charts; `uv run --group notebook jupyter lab walkthrough.ipynb` opens it.
+
 `fraud predict file.csv` scores a file with the publisher's columns. The service refuses impossible values, warns about
 values outside the training data, names what raised a score, and counts what it sees at `/monitor`.
 [web/](web) holds a small model with twelve inputs that runs in a browser without a server. It finds
