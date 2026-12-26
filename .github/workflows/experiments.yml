@@ -49,7 +49,6 @@ jobs:
           name: result-${{ matrix.share }}
           path: |
             evals/results/
-            cache/
             src/fraud_delayed_labels/tuned.json
             web/model.json
           retention-days: 3
