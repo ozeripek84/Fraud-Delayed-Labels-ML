@@ -4,6 +4,21 @@ An independent portfolio project, not an employer's system or data. Not financia
 applications are **synthetic** (made by a generator that learned from a real bank), and their time is known only by the
 **month**.
 
+## Purpose
+
+- **The problem.** Somebody opens a bank account with a stolen identity. A small team can check only a part of the applications,
+  so it needs a list with the riskiest first. The bank learns weeks later which of them were fraud.
+- **The data.** One row is one application: the person, the request, the device and what the bank already knows. The target is
+  whether it was fraud, and fraud is rare.
+- **The method.** Models from one simple rule to boosted trees and a new foundation model, learned on past months and judged on
+  later ones, as a bank would have to do it.
+- **What I learned.** Late labels hurt less than I expected. How many applications are reviewed, and in which order, matters more.
+
+[walkthrough.ipynb](walkthrough.ipynb) teaches the way there step by step: a first look at the data, preparing it, rare fraud,
+models from simple to strong, and which measure to trust. `uv run --group notebook jupyter lab walkthrough.ipynb` opens it.
+
+## The question
+
 A bank learns weeks later which applications were fraud, and by then the data has moved. How much fraud does a model
 miss because of that, which rule for retraining wins it back most cheaply, and what is it worth when a team can review
 only 200 applications a day?
@@ -248,8 +263,6 @@ uv sync && uv run fraud train          # gets the data (no account) and trains a
 uv run fraud monitor                   # drift, alarms and the newest known result
 uv run fraud serve                     # http://127.0.0.1:8000/docs
 ```
-
-[walkthrough.ipynb](walkthrough.ipynb) tells the project step by step, with charts; `uv run --group notebook jupyter lab walkthrough.ipynb` opens it.
 
 `fraud predict file.csv` scores a file with the publisher's columns. The service refuses impossible values, warns about
 values outside the training data, names what raised a score, and counts what it sees at `/monitor`.
